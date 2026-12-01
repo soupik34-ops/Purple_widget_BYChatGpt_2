@@ -1,22 +1,18 @@
 # Purple Glass V2 — KWGT
 
-A 4×2 purple-glass KWGT preset with weather, battery percentage, and layered white underglow.
+Compact purple-glass KWGT widget, redesigned for **4 columns × 1 row**.
 
-## Files
-- `widgets/Purple_Glass_V2.kwgt` — packaged preset for import
-- `widgets/preset.json` — editable preset source
-- `widgets/IMPORT.md` — Android import instructions
-- `DESIGN_SPEC.md` — visual specification
+## Layout
+- Live clock and date on the left.
+- Weather icon, temperature and condition on the right.
+- Battery icon and live percentage.
+- Translucent violet glass panel with soft white underglow beneath weather and battery.
 
-## Design
-- Translucent deep-purple rounded panel
-- Soft lavender top highlight
-- Weather temperature and condition
-- Live battery percentage
-- Layered white glow below the weather and battery content
+## Project files
+- widgets/preset.json — editable 4×1 layout source
+- DESIGN_SPEC.md — visual specification
+- widgets/IMPORT.md — setup and export notes
+- widgets/Purple_Glass_V2.kwgt — earlier 4×2 archive; not yet rebuilt for 4×1
 
-## Import
-Download the `.kwgt` file without extracting it, then use KWGT → Load Preset → folder/import → select the downloaded file. See `widgets/IMPORT.md`.
-
-## Test status
-The ZIP archive and JSON structure were checked after packaging. The preset has not yet been opened in the KWGT app on the target phone, so app-level rendering/import still needs confirmation.
+## Important
+The JSON source is not a ready-to-import KWGT package. The updated 4×1 layout must be recreated/imported in KWGT and exported as a .kwgt file, then tested on the phone.
