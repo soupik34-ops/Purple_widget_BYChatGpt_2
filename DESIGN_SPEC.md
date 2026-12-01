@@ -1,38 +1,34 @@
 # Purple Glass V2 — Design Specification
 
 ## Frame
-- Widget grid: 4 columns × 2 rows
-- Overall feel: premium glassmorphism; clean, not crowded
-- Main palette:
-  - Deep violet: #24113F
-  - Purple: #7136B8
-  - Lavender highlight: #B98CFF
-  - White glow: #FFFFFF
-  - Main text: #FFFFFF
-  - Secondary text: #D9C9EF
+- Widget grid: 4 columns × 1 row
+- Canvas ratio: 400 × 100
+- Premium purple glassmorphism, clean and compact
+- Palette: deep violet #24113F, purple #7136B8, lavender #B98CFF, white #FFFFFF
+- Main text white; secondary text #D9C9EF
 
 ## Composition
-- Rounded glass panel with a faint violet border.
-- Left area: weather icon, temperature, and condition.
-- Right area: large percentage value and a small caption.
-- Keep the two content groups vertically centered.
-- Add a soft white bottom glow under each visual group; glow should fade smoothly and must not obscure text.
+- Left 42%: large live clock with date beneath.
+- Right 58%: weather icon, temperature and condition; battery icon and live percentage.
+- Thin translucent divider between time and information groups.
+- Soft white glow beneath the weather and battery blocks, not around the glyphs or text.
 
 ## Layering guidance
-1. Base: translucent deep-violet rounded rectangle.
-2. Glass highlight: low-opacity lavender gradient near the top edge.
-3. Border: thin, low-opacity lavender/white stroke.
-4. Content: white weather and percentage elements.
-5. Glow: soft white radial/gradient accent below the weather icon and percentage value.
-6. Optional: very subtle shadow below the full panel.
+1. Translucent deep-violet rounded rectangle, corner radius about 30/400 canvas units.
+2. Thin low-opacity lavender highlight near the top edge.
+3. Subtle vertical divider.
+4. Clock and date on the left.
+5. Weather and battery content on the right.
+6. Two soft white low-opacity glow accents below weather and battery content.
 
 ## Readability
-- Use high contrast for temperature and percentage.
-- Keep secondary labels smaller but readable.
-- Avoid excessive bloom, neon outlines, or dense decoration.
+- Keep the time as the strongest element.
+- Temperature and battery percentage should remain legible at 4×1.
+- Avoid extra labels if they crowd the row.
+- Glow must be blurred and subtle, never opaque white circles.
 
 ## Export checklist
-- Build in KWGT at 4×2.
-- Verify weather provider and percentage source on-device.
-- Check clipping at different launcher grid sizes.
-- Export as a .kwgt preset and test importing it.
+- Set launcher widget area to 4×1.
+- Configure a weather provider in KWGT.
+- Verify battery percentage and date/time on-device.
+- Export from KWGT as .kwgt and test re-importing.
