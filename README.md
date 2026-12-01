@@ -1,24 +1,22 @@
 # Purple Glass V2 — KWGT
 
-A 4×2 KWGT widget concept with a purple glass look, soft white underglow, and compact weather/percentage information.
+A 4×2 purple-glass KWGT preset with weather, battery percentage, and layered white underglow.
 
-## V2 design
-- Canvas: 4×2 home-screen widget
-- Style: translucent purple glass, rounded corners, subtle blur-like layering
-- Accent: restrained violet edge glow
-- Bottom glow: soft white fade beneath the weather icon and percentage readout
-- Weather: condition icon, temperature, and short condition label
-- Percentage: prominent percentage value with a small label
-- Layout: balanced two-column composition with generous spacing
+## Files
+- `widgets/Purple_Glass_V2.kwgt` — packaged preset for import
+- `widgets/preset.json` — editable preset source
+- `widgets/IMPORT.md` — Android import instructions
+- `DESIGN_SPEC.md` — visual specification
 
-## Status
-- [x] V2 project repository created
-- [x] Design brief added
-- [ ] Build and export the actual KWGT preset (.kwgt)
-- [ ] Test import and scaling on device
+## Design
+- Translucent deep-purple rounded panel
+- Soft lavender top highlight
+- Weather temperature and condition
+- Live battery percentage
+- Layered white glow below the weather and battery content
 
-## Important
-This repository currently contains the design brief, not an importable KWGT preset. The actual .kwgt export must be built and tested in KWGT before it can be described as ready to import.
+## Import
+Download the `.kwgt` file without extracting it, then use KWGT → Load Preset → folder/import → select the downloaded file. See `widgets/IMPORT.md`.
 
-## Build notes
-Use Kustom Widget Maker (KWGT). Create a 4×2 widget, add a rounded translucent purple background, then place weather and percentage groups above subtle white gradient/blur-style accents near the lower edge. Keep text and icons editable so they can be adjusted to the user's screen.
+## Test status
+The ZIP archive and JSON structure were checked after packaging. The preset has not yet been opened in the KWGT app on the target phone, so app-level rendering/import still needs confirmation.
