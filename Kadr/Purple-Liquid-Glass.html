@@ -1,83 +1,32 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
-body{padding:7px}
-.widget{position:relative;width:100%;height:100%;min-height:110px;overflow:hidden;border-radius:25px;border:1px solid rgba(255,255,255,.26);background:radial-gradient(ellipse at 9% 0%,rgba(174,123,255,.43),transparent 51%),radial-gradient(ellipse at 100% 100%,rgba(75,116,255,.28),transparent 53%),linear-gradient(135deg,#302044 0%,#19172f 58%,#171d3d 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 26px rgba(0,0,0,.2)}
-.widget:before{content:"";position:absolute;inset:1px;border-radius:24px;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.17),transparent 32%,transparent 75%,rgba(255,255,255,.04))}
-.glow{position:absolute;width:170px;height:170px;right:-90px;top:-105px;border-radius:50%;background:rgba(177,130,255,.3);filter:blur(35px)}
-.layout{position:relative;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;height:100%;padding:clamp(12px,4.2%,22px);gap:10px}
-.time{font-size:clamp(31px,10vw,56px);line-height:1;font-weight:650;letter-spacing:-2.5px;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 2px 18px rgba(210,185,255,.18)}
-.date{margin-top:9px;font-size:clamp(8px,2.4vw,10px);font-weight:650;letter-spacing:1.1px;color:rgba(239,228,255,.8);text-transform:uppercase}
-.right{height:82%;min-width:0;border-left:1px solid rgba(255,255,255,.18);padding-left:clamp(11px,3.8vw,20px);display:flex;flex-direction:column;justify-content:center}
-.weather{display:flex;align-items:center;gap:8px}.icon{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:linear-gradient(145deg,rgba(255,224,174,.24),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
-.temp{font-size:clamp(23px,7vw,34px);font-weight:600;letter-spacing:-1.3px}.condition{margin-top:6px;color:rgba(229,216,255,.75);font-size:9px;font-weight:650;letter-spacing:1.2px}
-.rule{height:1px;background:rgba(255,255,255,.15);margin:12px 0 10px}.details{font-size:9px;letter-spacing:.5px;color:rgba(224,210,249,.78);line-height:1.5}.place{font-size:8px;letter-spacing:1.1px;color:rgba(224,210,249,.56);margin-top:4px}
-.right.weather-hidden{display:none}
-.layout.weather-hidden{grid-template-columns:1fr}
-@media(max-height:125px){.layout{padding:9px}.time{font-size:31px}.date{margin-top:5px}.rule{margin:7px 0}}
-</style>
-</head>
-<body>
-<main class="widget"><div class="glow"></div><div class="layout">
-<section><div class="time" id="clock">--:--</div><div class="date" id="date">ЗАГРУЗКА ДАТЫ</div></section>
-<section class="right" id="weatherPanel"><div class="weather"><span class="icon" id="icon">☁</span><span class="temp" id="temp">--°</span></div><div class="condition" id="condition">ЗАГРУЗКА ПОГОДЫ</div><div class="rule"></div><div class="details" id="details">Получаем текущие данные…</div><div class="place">ЕКАТЕРИНБУРГ · СВЕРДЛОВСКАЯ ОБЛ.</div></section>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{padding:6px}
+.widget{height:100%;min-height:110px;position:relative;overflow:hidden;border-radius:24px;border:1px solid #ffffff40;background:radial-gradient(ellipse at 18% 0%,#c391ff6b,transparent 52%),radial-gradient(ellipse at 100% 100%,#5e75ff47,transparent 55%),linear-gradient(135deg,#302044,#19172f 62%,#171d3d);box-shadow:inset 0 1px 0 #ffffff3d,0 8px 24px #0003}
+.widget:after{content:"";position:absolute;inset:1px;border-radius:23px;pointer-events:none;background:linear-gradient(120deg,#ffffff22,transparent 38%,transparent 75%,#ffffff0a)}
+.glow{position:absolute;width:140px;height:140px;right:-75px;top:-90px;border-radius:50%;background:#a879ff55;filter:blur(28px)}
+.layout{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:.86fr 1.14fr;align-items:center;gap:8px;padding:10px 13px}
+.pet{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}.cat{font-size:clamp(42px,14vw,68px);line-height:1.05;filter:drop-shadow(0 5px 10px #08051466)}.petname{font-size:clamp(10px,3vw,13px);font-weight:800;letter-spacing:1.4px;margin-top:3px;color:#f2e8ff}
+.right{min-width:0;border-left:1px solid #ffffff24;padding-left:12px}.greeting{font-size:clamp(12px,3.8vw,16px);font-weight:750;line-height:1.15}.sub{font-size:clamp(8px,2.4vw,10px);color:#e2d5f5b8;margin-top:4px;line-height:1.3}
+.stats{display:flex;gap:8px;margin-top:8px}.stat{flex:1;min-width:0;background:#ffffff10;border:1px solid #ffffff14;border-radius:9px;padding:5px 6px}.stat b{display:block;font-size:clamp(8px,2.4vw,10px);color:#fff}.stat span{font-size:clamp(8px,2.2vw,9px);color:#e5d8f6b8}
+.actions{display:flex;gap:7px;margin-top:8px}button{border:1px solid #ffffff28;border-radius:10px;padding:7px 8px;flex:1;min-width:0;color:white;font-size:clamp(9px,2.5vw,11px);font-weight:750;background:linear-gradient(135deg,#a875e9aa,#7065dbaa);box-shadow:inset 0 1px 0 #ffffff35;cursor:pointer}button:active{transform:scale(.97)}button:disabled{opacity:.42}
+.foot{font-size:8px;color:#e3d6f58a;margin-top:5px;letter-spacing:.3px}.sleep .cat{filter:drop-shadow(0 5px 10px #08051466) saturate(.7)}.sleep{background:radial-gradient(ellipse at 18% 0%,#8c72bb55,transparent 52%),linear-gradient(135deg,#241b39,#111326 65%,#14182e)}
+@media(max-height:125px){.layout{padding:7px 10px;gap:6px}.cat{font-size:39px}.stats,.actions{margin-top:5px}button{padding:5px}.petname{margin-top:0}}
+</style></head><body>
+<main class="widget" id="widget"><div class="glow"></div><div class="layout">
+<section class="pet"><div class="cat" id="cat">🐱</div><div class="petname">ПУШОК</div></section>
+<section class="right"><div class="greeting" id="greeting">Привет! Я Пушок</div><div class="sub" id="message">Покорми меня и налей свежей воды 🐾</div>
+<div class="stats"><div class="stat"><b id="foodState">🍖 Хочу есть</b><span>Корм</span></div><div class="stat"><b id="waterState">💧 Хочу пить</b><span>Вода</span></div></div>
+<div class="actions"><button id="feed">🍖 Покормить</button><button id="water">💧 Напоить</button></div><div class="foot" id="clock">Проверяем время…</div></section>
 </div></main>
 <script>
-const $=id=>document.getElementById(id);
-function updateClock(){
- const n=new Date();
- $("clock").textContent=new Intl.DateTimeFormat("ru-RU",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Yekaterinburg"}).format(n);
- $("date").textContent=new Intl.DateTimeFormat("ru-RU",{weekday:"short",day:"numeric",month:"short",timeZone:"Asia/Yekaterinburg"}).format(n).replace(","," ·").toUpperCase();
-}
-function weatherText(code){
- if(code===0)return ["☀","ЯСНО"];
- if(code===1)return ["🌤","ПРЕИМУЩЕСТВЕННО ЯСНО"];
- if(code===2)return ["⛅","ПЕРЕМЕННАЯ ОБЛАЧНОСТЬ"];
- if(code===3)return ["☁","ПАСМУРНО"];
- if([45,48].includes(code))return ["🌫","ТУМАН"];
- if([51,53,55,56,57].includes(code))return ["🌦","МОРОСЬ"];
- if([61,63,65,66,67,80,81,82].includes(code))return ["🌧","ДОЖДЬ"];
- if([71,73,75,77,85,86].includes(code))return ["❄","СНЕГ"];
- if([95,96,99].includes(code))return ["⛈","ГРОЗА"];
- return ["☁","ОБЛАЧНО"];
-}
-function hideWeather(){
- $("weatherPanel").classList.add("weather-hidden");
- document.querySelector(".layout").classList.add("weather-hidden");
-}
-function showWeather(){
- $("weatherPanel").classList.remove("weather-hidden");
- document.querySelector(".layout").classList.remove("weather-hidden");
-}
-async function loadWeather(){
- if(!navigator.onLine){hideWeather();return;}
- try{
-  const url="https://api.open-meteo.com/v1/forecast?latitude=56.8389&longitude=60.6057&current=temperature_2m,apparent_temperature,wind_speed_10m,weather_code&timezone=Asia%2FYekaterinburg";
-  const response=await fetch(url,{cache:"no-store"});
-  if(!response.ok)throw new Error("weather request failed");
-  const data=await response.json();
-  if(!data.current)throw new Error("weather data missing");
-  const c=data.current;
-  const [icon,label]=weatherText(c.weather_code);
-  $("icon").textContent=icon;
-  $("temp").textContent=Math.round(c.temperature_2m)+"°";
-  $("condition").textContent=label;
-  $("details").textContent="Ощущается "+Math.round(c.apparent_temperature)+"° · Ветер "+Math.round(c.wind_speed_10m)+" км/ч";
-  showWeather();
- }catch(e){hideWeather();}
-}
-window.addEventListener("offline",hideWeather);
-window.addEventListener("online",loadWeather);
-updateClock();
-setInterval(updateClock,1000);
-loadWeather();
-setInterval(()=>{if(navigator.onLine)loadWeather();else hideWeather();},15*60*1000);
-if(window.Kadr&&typeof Kadr.ready==="function"){Promise.resolve(Kadr.ready()).catch(()=>{});}
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id),STORE="kadr_pushek_pet_v1";let state={day:"",fed:false,watered:false};
+function todayKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function readState(){try{const saved=JSON.parse(localStorage.getItem(STORE)||"null");if(saved&&typeof saved==="object")state={...state,...saved}}catch(e){}const today=todayKey(new Date());if(state.day!==today){state={day:today,fed:false,watered:false};saveState()}}
+function saveState(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){}}
+function isSleeping(d){const h=d.getHours();return h>=22||h<7}
+function render(){const now=new Date(),sleep=isSleeping(now);$("clock").textContent="Сейчас "+now.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});$("widget").classList.toggle("sleep",sleep);$("cat").textContent=sleep?"😴":"🐱";$("feed").disabled=sleep||state.fed;$("water").disabled=sleep||state.watered;$("foodState").textContent=state.fed?"✅ Покормлен":"🍖 Хочу есть";$("waterState").textContent=state.watered?"✅ Напоен":"💧 Хочу пить";
+if(sleep){$("greeting").textContent="Тсс… я сплю";$("message").textContent="До 07:00 меня лучше не будить 🌙"}else if(state.fed&&state.watered){$("greeting").textContent="Я счастлив! 😻";$("message").textContent="Спасибо за заботу! До завтра 🐾"}else if(state.fed||state.watered){$("greeting").textContent="Спасибо! ❤️";$("message").textContent=state.fed?"Теперь осталось налить водички":"Теперь осталось покормить меня"}else{$("greeting").textContent="Привет! Я Пушок";$("message").textContent="Покорми меня и налей свежей воды 🐾"}}
+function act(kind){if(isSleeping(new Date()))return;if(kind==="feed")state.fed=true;if(kind==="water")state.watered=true;saveState();render()}
+$("feed").addEventListener("click",()=>act("feed"));$("water").addEventListener("click",()=>act("water"));readState();render();setInterval(()=>{readState();render()},15000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){readState();render()}});if(window.Kadr&&typeof Kadr.ready==="function"){Promise.resolve(Kadr.ready()).catch(()=>{})}
+</script></body></html>
