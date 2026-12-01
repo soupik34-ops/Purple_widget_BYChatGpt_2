@@ -17,13 +17,15 @@ body{padding:7px}
 .weather{display:flex;align-items:center;gap:8px}.icon{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:linear-gradient(145deg,rgba(255,224,174,.24),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
 .temp{font-size:clamp(23px,7vw,34px);font-weight:600;letter-spacing:-1.3px}.condition{margin-top:6px;color:rgba(229,216,255,.75);font-size:9px;font-weight:650;letter-spacing:1.2px}
 .rule{height:1px;background:rgba(255,255,255,.15);margin:12px 0 10px}.details{font-size:9px;letter-spacing:.5px;color:rgba(224,210,249,.78);line-height:1.5}.place{font-size:8px;letter-spacing:1.1px;color:rgba(224,210,249,.56);margin-top:4px}
+.right.weather-hidden{display:none}
+.layout.weather-hidden{grid-template-columns:1fr}
 @media(max-height:125px){.layout{padding:9px}.time{font-size:31px}.date{margin-top:5px}.rule{margin:7px 0}}
 </style>
 </head>
 <body>
 <main class="widget"><div class="glow"></div><div class="layout">
 <section><div class="time" id="clock">--:--</div><div class="date" id="date">ЗАГРУЗКА ДАТЫ</div></section>
-<section class="right"><div class="weather"><span class="icon" id="icon">☁</span><span class="temp" id="temp">--°</span></div><div class="condition" id="condition">ЗАГРУЗКА ПОГОДЫ</div><div class="rule"></div><div class="details" id="details">Получаем текущие данные…</div><div class="place">ЕКАТЕРИНБУРГ · СВЕРДЛОВСКАЯ ОБЛ.</div></section>
+<section class="right" id="weatherPanel"><div class="weather"><span class="icon" id="icon">☁</span><span class="temp" id="temp">--°</span></div><div class="condition" id="condition">ЗАГРУЗКА ПОГОДЫ</div><div class="rule"></div><div class="details" id="details">Получаем текущие данные…</div><div class="place">ЕКАТЕРИНБУРГ · СВЕРДЛОВСКАЯ ОБЛ.</div></section>
 </div></main>
 <script>
 const $=id=>document.getElementById(id);
@@ -44,27 +46,37 @@ function weatherText(code){
  if([95,96,99].includes(code))return ["⛈","ГРОЗА"];
  return ["☁","ОБЛАЧНО"];
 }
+function hideWeather(){
+ $("weatherPanel").classList.add("weather-hidden");
+ document.querySelector(".layout").classList.add("weather-hidden");
+}
+function showWeather(){
+ $("weatherPanel").classList.remove("weather-hidden");
+ document.querySelector(".layout").classList.remove("weather-hidden");
+}
 async function loadWeather(){
+ if(!navigator.onLine){hideWeather();return;}
  try{
-  const url="https://api.open-meteo.com/v1/forecast?latitude=56.8389&longitude=60.6057&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code&timezone=Asia%2FYekaterinburg";
-  const response=await fetch(url);
+  const url="https://api.open-meteo.com/v1/forecast?latitude=56.8389&longitude=60.6057&current=temperature_2m,apparent_temperature,wind_speed_10m,weather_code&timezone=Asia%2FYekaterinburg";
+  const response=await fetch(url,{cache:"no-store"});
   if(!response.ok)throw new Error("weather request failed");
   const data=await response.json();
+  if(!data.current)throw new Error("weather data missing");
   const c=data.current;
   const [icon,label]=weatherText(c.weather_code);
   $("icon").textContent=icon;
   $("temp").textContent=Math.round(c.temperature_2m)+"°";
   $("condition").textContent=label;
   $("details").textContent="Ощущается "+Math.round(c.apparent_temperature)+"° · Ветер "+Math.round(c.wind_speed_10m)+" км/ч";
- }catch(e){
-  $("condition").textContent="ПОГОДА НЕДОСТУПНА";
-  $("details").textContent="Проверь подключение к интернету";
- }
+  showWeather();
+ }catch(e){hideWeather();}
 }
+window.addEventListener("offline",hideWeather);
+window.addEventListener("online",loadWeather);
 updateClock();
 setInterval(updateClock,1000);
 loadWeather();
-setInterval(loadWeather,15*60*1000);
+setInterval(()=>{if(navigator.onLine)loadWeather();else hideWeather();},15*60*1000);
 if(window.Kadr&&typeof Kadr.ready==="function"){Promise.resolve(Kadr.ready()).catch(()=>{});}
 </script>
 </body>
