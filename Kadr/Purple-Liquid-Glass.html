@@ -6,15 +6,24 @@
 .widget:after{content:"";position:absolute;inset:1px;border-radius:23px;pointer-events:none;background:linear-gradient(120deg,#ffffff22,transparent 38%,transparent 75%,#ffffff0a)}
 .glow{position:absolute;width:140px;height:140px;right:-75px;top:-90px;border-radius:50%;background:#a879ff55;filter:blur(28px)}
 .layout{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:.86fr 1.14fr;align-items:center;gap:8px;padding:10px 13px}
-.pet{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}.cat{font-size:clamp(42px,14vw,68px);line-height:1.05;filter:drop-shadow(0 5px 10px #08051466)}.petname{font-size:clamp(10px,3vw,13px);font-weight:800;letter-spacing:1.4px;margin-top:3px;color:#f2e8ff}
+.pet{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}.cat-svg{width:clamp(62px,21vw,100px);height:auto;overflow:visible;filter:drop-shadow(0 6px 9px #08051466)}.petname{font-size:clamp(10px,3vw,13px);font-weight:800;letter-spacing:1.4px;margin-top:1px;color:#f2e8ff}
 .right{min-width:0;border-left:1px solid #ffffff24;padding-left:12px}.greeting{font-size:clamp(12px,3.8vw,16px);font-weight:750;line-height:1.15}.sub{font-size:clamp(8px,2.4vw,10px);color:#e2d5f5b8;margin-top:4px;line-height:1.3}
 .stats{display:flex;gap:8px;margin-top:8px}.stat{flex:1;min-width:0;background:#ffffff10;border:1px solid #ffffff14;border-radius:9px;padding:5px 6px}.stat b{display:block;font-size:clamp(8px,2.4vw,10px);color:#fff}.stat span{font-size:clamp(8px,2.2vw,9px);color:#e5d8f6b8}
 .actions{display:flex;gap:7px;margin-top:8px}button{border:1px solid #ffffff28;border-radius:10px;padding:7px 8px;flex:1;min-width:0;color:white;font-size:clamp(9px,2.5vw,11px);font-weight:750;background:linear-gradient(135deg,#a875e9aa,#7065dbaa);box-shadow:inset 0 1px 0 #ffffff35;cursor:pointer}button:active{transform:scale(.97)}button:disabled{opacity:.42}
-.foot{font-size:8px;color:#e3d6f58a;margin-top:5px;letter-spacing:.3px}.sleep .cat{filter:drop-shadow(0 5px 10px #08051466) saturate(.7)}.sleep{background:radial-gradient(ellipse at 18% 0%,#8c72bb55,transparent 52%),linear-gradient(135deg,#241b39,#111326 65%,#14182e)}
-@media(max-height:125px){.layout{padding:7px 10px;gap:6px}.cat{font-size:39px}.stats,.actions{margin-top:5px}button{padding:5px}.petname{margin-top:0}}
+.foot{font-size:8px;color:#e3d6f58a;margin-top:5px;letter-spacing:.3px}.sleep .cat-svg{filter:drop-shadow(0 5px 10px #08051466) saturate(.7)}.sleep{background:radial-gradient(ellipse at 18% 0%,#8c72bb55,transparent 52%),linear-gradient(135deg,#241b39,#111326 65%,#14182e)}
+@media(max-height:125px){.layout{padding:7px 10px;gap:6px}.cat-svg{width:58px}.stats,.actions{margin-top:5px}button{padding:5px}.petname{margin-top:0}}
 </style></head><body>
 <main class="widget" id="widget"><div class="glow"></div><div class="layout">
-<section class="pet"><div class="cat" id="cat">🐱</div><div class="petname">ПУШОК</div></section>
+<section class="pet"><svg class="cat-svg" id="cat" viewBox="0 0 160 150" role="img" aria-label="Пушок, фиолетовый котик">
+<defs><linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6eaff"/><stop offset="1" stop-color="#b99be9"/></linearGradient><linearGradient id="inner" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eaa8d8"/><stop offset="1" stop-color="#c88acb"/></linearGradient></defs>
+<path d="M37 58 29 15Q28 9 34 13L64 35Q80 28 96 35L126 13Q132 9 131 17L123 59Q137 76 132 101Q126 133 81 136Q35 134 28 103Q23 77 37 58Z" fill="url(#fur)" stroke="#fff" stroke-opacity=".8" stroke-width="3"/>
+<path d="M39 49 36 25 58 42Q48 43 39 49ZM121 49 125 25 102 42Q112 43 121 49Z" fill="url(#inner)"/>
+<ellipse cx="57" cy="79" rx="8" ry="11" fill="#51416f"/><ellipse cx="103" cy="79" rx="8" ry="11" fill="#51416f"/><circle cx="59" cy="76" r="2.5" fill="#fff"/><circle cx="105" cy="76" r="2.5" fill="#fff"/>
+<path d="M75 94Q80 88 85 94Q80 101 75 94Z" fill="#bd78b7"/><path d="M80 99Q74 108 67 102M80 99Q86 108 93 102" fill="none" stroke="#755b91" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M45 95 17 90M45 102 16 105M115 95 143 90M115 102 144 105" stroke="#8e79ad" stroke-width="2" stroke-linecap="round"/>
+<path d="M53 119Q80 129 107 119" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+<path d="M117 28 122 17 128 26 139 27 131 35 133 46 122 40 112 46 114 35 106 27Z" fill="#f8d98b" stroke="#fff2c9" stroke-width="1.5"/>
+</svg><div class="petname">ПУШОК</div></section>
 <section class="right"><div class="greeting" id="greeting">Привет! Я Пушок</div><div class="sub" id="message">Покорми меня и налей свежей воды 🐾</div>
 <div class="stats"><div class="stat"><b id="foodState">🍖 Хочу есть</b><span>Корм</span></div><div class="stat"><b id="waterState">💧 Хочу пить</b><span>Вода</span></div></div>
 <div class="actions"><button id="feed">🍖 Покормить</button><button id="water">💧 Напоить</button></div><div class="foot" id="clock">Проверяем время…</div></section>
@@ -25,7 +34,7 @@ function todayKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(
 function readState(){try{const saved=JSON.parse(localStorage.getItem(STORE)||"null");if(saved&&typeof saved==="object")state={...state,...saved}}catch(e){}const today=todayKey(new Date());if(state.day!==today){state={day:today,fed:false,watered:false};saveState()}}
 function saveState(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){}}
 function isSleeping(d){const h=d.getHours();return h>=22||h<7}
-function render(){const now=new Date(),sleep=isSleeping(now);$("clock").textContent="Сейчас "+now.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});$("widget").classList.toggle("sleep",sleep);$("cat").textContent=sleep?"😴":"🐱";$("feed").disabled=sleep||state.fed;$("water").disabled=sleep||state.watered;$("foodState").textContent=state.fed?"✅ Покормлен":"🍖 Хочу есть";$("waterState").textContent=state.watered?"✅ Напоен":"💧 Хочу пить";
+function render(){const now=new Date(),sleep=isSleeping(now);$("clock").textContent="Сейчас "+now.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});$("widget").classList.toggle("sleep",sleep);$("cat").style.opacity=sleep?".78":"1";$("cat").style.transform=sleep?"scale(.96)":"scale(1)";$("feed").disabled=sleep||state.fed;$("water").disabled=sleep||state.watered;$("foodState").textContent=state.fed?"✅ Покормлен":"🍖 Хочу есть";$("waterState").textContent=state.watered?"✅ Напоен":"💧 Хочу пить";
 if(sleep){$("greeting").textContent="Тсс… я сплю";$("message").textContent="До 07:00 меня лучше не будить 🌙"}else if(state.fed&&state.watered){$("greeting").textContent="Я счастлив! 😻";$("message").textContent="Спасибо за заботу! До завтра 🐾"}else if(state.fed||state.watered){$("greeting").textContent="Спасибо! ❤️";$("message").textContent=state.fed?"Теперь осталось налить водички":"Теперь осталось покормить меня"}else{$("greeting").textContent="Привет! Я Пушок";$("message").textContent="Покорми меня и налей свежей воды 🐾"}}
 function act(kind){if(isSleeping(new Date()))return;if(kind==="feed")state.fed=true;if(kind==="water")state.watered=true;saveState();render()}
 $("feed").addEventListener("click",()=>act("feed"));$("water").addEventListener("click",()=>act("water"));readState();render();setInterval(()=>{readState();render()},15000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){readState();render()}});if(window.Kadr&&typeof Kadr.ready==="function"){Promise.resolve(Kadr.ready()).catch(()=>{})}
