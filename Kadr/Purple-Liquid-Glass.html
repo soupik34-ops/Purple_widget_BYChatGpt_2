@@ -14,19 +14,58 @@ body{padding:7px}
 .time{font-size:clamp(31px,10vw,56px);line-height:1;font-weight:650;letter-spacing:-2.5px;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 2px 18px rgba(210,185,255,.18)}
 .date{margin-top:9px;font-size:clamp(8px,2.4vw,10px);font-weight:650;letter-spacing:1.1px;color:rgba(239,228,255,.8);text-transform:uppercase}
 .right{height:82%;min-width:0;border-left:1px solid rgba(255,255,255,.18);padding-left:clamp(11px,3.8vw,20px);display:flex;flex-direction:column;justify-content:center}
-.weather{display:flex;align-items:center;gap:8px}.sun{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:linear-gradient(145deg,rgba(255,224,174,.24),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.weather{display:flex;align-items:center;gap:8px}.icon{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:linear-gradient(145deg,rgba(255,224,174,.24),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
 .temp{font-size:clamp(23px,7vw,34px);font-weight:600;letter-spacing:-1.3px}.condition{margin-top:6px;color:rgba(229,216,255,.75);font-size:9px;font-weight:650;letter-spacing:1.2px}
-.rule{height:1px;background:rgba(255,255,255,.15);margin:12px 0 10px}.signature{font-size:9px;letter-spacing:1.15px;color:rgba(224,210,249,.72);font-weight:650}
+.rule{height:1px;background:rgba(255,255,255,.15);margin:12px 0 10px}.details{font-size:9px;letter-spacing:.5px;color:rgba(224,210,249,.78);line-height:1.5}.place{font-size:8px;letter-spacing:1.1px;color:rgba(224,210,249,.56);margin-top:4px}
 @media(max-height:125px){.layout{padding:9px}.time{font-size:31px}.date{margin-top:5px}.rule{margin:7px 0}}
 </style>
 </head>
 <body>
 <main class="widget"><div class="glow"></div><div class="layout">
-<section><div class="time" id="clock">09:41</div><div class="date" id="date">TUESDAY · 1 DEC</div></section>
-<section class="right"><div class="weather"><span class="sun">☀</span><span class="temp">18°</span></div><div class="condition">CLEAR SKY</div><div class="rule"></div><div class="signature">LIQUID GLASS · V1</div></section>
+<section><div class="time" id="clock">--:--</div><div class="date" id="date">ЗАГРУЗКА ДАТЫ</div></section>
+<section class="right"><div class="weather"><span class="icon" id="icon">☁</span><span class="temp" id="temp">--°</span></div><div class="condition" id="condition">ЗАГРУЗКА ПОГОДЫ</div><div class="rule"></div><div class="details" id="details">Получаем текущие данные…</div><div class="place">ЕКАТЕРИНБУРГ · СВЕРДЛОВСКАЯ ОБЛ.</div></section>
 </div></main>
 <script>
-(()=>{const update=()=>{const n=new Date();document.getElementById("clock").textContent=new Intl.DateTimeFormat(undefined,{hour:"2-digit",minute:"2-digit",hour12:false}).format(n);document.getElementById("date").textContent=new Intl.DateTimeFormat(undefined,{weekday:"short",day:"numeric",month:"short"}).format(n).replace(","," ·").toUpperCase()};update();setInterval(update,1000);if(window.Kadr&&typeof Kadr.ready==="function"){Promise.resolve(Kadr.ready()).catch(()=>{});}})();
+const $=id=>document.getElementById(id);
+function updateClock(){
+ const n=new Date();
+ $("clock").textContent=new Intl.DateTimeFormat("ru-RU",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Yekaterinburg"}).format(n);
+ $("date").textContent=new Intl.DateTimeFormat("ru-RU",{weekday:"short",day:"numeric",month:"short",timeZone:"Asia/Yekaterinburg"}).format(n).replace(","," ·").toUpperCase();
+}
+function weatherText(code){
+ if(code===0)return ["☀","ЯСНО"];
+ if(code===1)return ["🌤","ПРЕИМУЩЕСТВЕННО ЯСНО"];
+ if(code===2)return ["⛅","ПЕРЕМЕННАЯ ОБЛАЧНОСТЬ"];
+ if(code===3)return ["☁","ПАСМУРНО"];
+ if([45,48].includes(code))return ["🌫","ТУМАН"];
+ if([51,53,55,56,57].includes(code))return ["🌦","МОРОСЬ"];
+ if([61,63,65,66,67,80,81,82].includes(code))return ["🌧","ДОЖДЬ"];
+ if([71,73,75,77,85,86].includes(code))return ["❄","СНЕГ"];
+ if([95,96,99].includes(code))return ["⛈","ГРОЗА"];
+ return ["☁","ОБЛАЧНО"];
+}
+async function loadWeather(){
+ try{
+  const url="https://api.open-meteo.com/v1/forecast?latitude=56.8389&longitude=60.6057&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code&timezone=Asia%2FYekaterinburg";
+  const response=await fetch(url);
+  if(!response.ok)throw new Error("weather request failed");
+  const data=await response.json();
+  const c=data.current;
+  const [icon,label]=weatherText(c.weather_code);
+  $("icon").textContent=icon;
+  $("temp").textContent=Math.round(c.temperature_2m)+"°";
+  $("condition").textContent=label;
+  $("details").textContent="Ощущается "+Math.round(c.apparent_temperature)+"° · Ветер "+Math.round(c.wind_speed_10m)+" км/ч";
+ }catch(e){
+  $("condition").textContent="ПОГОДА НЕДОСТУПНА";
+  $("details").textContent="Проверь подключение к интернету";
+ }
+}
+updateClock();
+setInterval(updateClock,1000);
+loadWeather();
+setInterval(loadWeather,15*60*1000);
+if(window.Kadr&&typeof Kadr.ready==="function"){Promise.resolve(Kadr.ready()).catch(()=>{});}
 </script>
 </body>
 </html>
