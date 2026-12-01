@@ -1,0 +1,35 @@
+{
+  "preset_info": {
+    "version": 13,
+    "title": "Purple Glass V2",
+    "description": "Purple glass 4x2 weather and battery widget with soft white bottom glow",
+    "author": "ChatGPT",
+    "email": "",
+    "width": 400,
+    "height": 200
+  },
+  "preset_root": {
+    "internal_type": "RootLayerModule",
+    "globals_list": {},
+    "viewgroup_items": [
+      {"internal_type":"ShapeModule","shape_type":"RECT","shape_width":400,"shape_height":200,"shape_corners":34,"paint_color":"#E6221238"},
+      {"internal_type":"ShapeModule","shape_type":"RECT","shape_width":352,"shape_height":2,"shape_corners":2,"paint_color":"#55DCCBFF","position_padding_left":24,"position_padding_top":16},
+      {"internal_type":"ShapeModule","shape_type":"CIRCLE","shape_width":86,"shape_height":28,"shape_corners":14,"paint_color":"#18FFFFFF","position_padding_left":27,"position_padding_top":104},
+      {"internal_type":"ShapeModule","shape_type":"CIRCLE","shape_width":66,"shape_height":18,"shape_corners":9,"paint_color":"#30FFFFFF","position_padding_left":37,"position_padding_top":109},
+      {"internal_type":"ShapeModule","shape_type":"CIRCLE","shape_width":44,"shape_height":10,"shape_corners":5,"paint_color":"#55FFFFFF","position_padding_left":48,"position_padding_top":113},
+      {"internal_type":"ShapeModule","shape_type":"CIRCLE","shape_width":100,"shape_height":30,"shape_corners":15,"paint_color":"#18FFFFFF","position_padding_left":250,"position_padding_top":124},
+      {"internal_type":"ShapeModule","shape_type":"CIRCLE","shape_width":78,"shape_height":19,"shape_corners":9,"paint_color":"#30FFFFFF","position_padding_left":261,"position_padding_top":130},
+      {"internal_type":"ShapeModule","shape_type":"CIRCLE","shape_width":52,"shape_height":10,"shape_corners":5,"paint_color":"#55FFFFFF","position_padding_left":274,"position_padding_top":134},
+      {"internal_type":"ShapeModule","shape_type":"RECT","shape_width":1.5,"shape_height":118,"shape_corners":1,"paint_color":"#44FFFFFF","position_padding_left":204,"position_padding_top":42},
+      {"internal_type":"TextModule","text_expression":"☀","text_size":54,"text_align":"LEFT","paint_color":"#FFFFFFFF","position_padding_left":46,"position_padding_top":35},
+      {"internal_type":"TextModule","text_expression":"$wi(temp)$°$wi(tempu)$","text_size":28,"text_align":"LEFT","paint_color":"#FFFFFFFF","position_padding_left":28,"position_padding_top":125},
+      {"internal_type":"TextModule","text_expression":"$wi(cond)$","text_size":13,"text_align":"LEFT","paint_color":"#FFDCCBFA","position_padding_left":30,"position_padding_top":163},
+      {"internal_type":"TextModule","text_expression":"WEATHER","text_size":10,"text_align":"LEFT","paint_color":"#FFBFA6E6","position_padding_left":30,"position_padding_top":24},
+      {"internal_type":"TextModule","text_expression":"⚡","text_size":23,"text_align":"LEFT","paint_color":"#FFE9DFFF","position_padding_left":270,"position_padding_top":33},
+      {"internal_type":"TextModule","text_expression":"$bi(level)$%","text_size":43,"text_align":"LEFT","paint_color":"#FFFFFFFF","position_padding_left":238,"position_padding_top":66},
+      {"internal_type":"TextModule","text_expression":"BATTERY","text_size":10,"text_align":"LEFT","paint_color":"#FFBFA6E6","position_padding_left":265,"position_padding_top":166}
+    ],
+    "internal_events": [],
+    "config_scale_value": 1
+  }
+}
